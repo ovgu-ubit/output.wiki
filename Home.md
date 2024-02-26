@@ -1,6 +1,6 @@
 # Output Dokumentation
 
-* Allgemeine Informationen
+* [[Allgemeine Informationen|Allgemeine Informationen]]
 * Datenmodell
 * Authentifizierungs- und Autorisierungskonzept
 * Seiten- und Tabellenlayout
