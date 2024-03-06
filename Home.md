@@ -1,7 +1,7 @@
 # Output Dokumentation
 
 * [[Allgemeine Informationen|Allgemeine Informationen]]
-* Datenmodell
+* [[Datenmodell|Datenmodell]]
 * Authentifizierungs- und Autorisierungskonzept
 * Seiten- und Tabellenlayout
 * Publikationen anzeigen/bearbeiten
