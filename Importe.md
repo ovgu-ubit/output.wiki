@@ -94,3 +94,26 @@ Verfügbare Felder:
 * Seitenzahl - biblio.last_page - biblio.first_page + 1
 * ~Peer-Review~
 
+# PubMed-Import
+Verfügbare Felder:
+* Titel - Article.ArticleTitle
+* DOI - Article.ELocationID (if EIdType is doi)
+* Autoren - Article.AuthorList.Author
+* Autoren der Institution - Article.AuthorList.Author (with testing affiliation tags)
+* Größere Einheit - Article.Journal.Title + ISSN
+* ~Verlag~
+* Publikationsdatum - Article.ArticleDate | Article.Journal.JournalIssue.PubDate
+* Sprache - Article.Language
+* ~Link~
+* ~Förderer~
+* Publikationstyp - Article.PublicationTypeList.PublicationType
+* ~OA-Kategorie~
+* ~Vertrag~
+* ~Lizenz~
+* ~Rechnungsinformation~
+* Status - 1
+* ~Herausgeber~
+* Abstract - Article.Abstract.AbstractText
+* ~Zitationsangabe~
+* ~Seitenzahl~
+* ~Peer-Review~
