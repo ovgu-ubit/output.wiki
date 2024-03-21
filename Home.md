@@ -8,7 +8,7 @@
 * Andere Entitäten anzeigen/bearbeiten
 * Berichte
 * Verwaltung von Batch-Jobs
-* Importe
+* [[Importe|Importe]]
 * Anreicherungen
 * Exporte
 * Plausibilitätschecks
