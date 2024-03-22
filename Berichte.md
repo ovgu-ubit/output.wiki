@@ -22,6 +22,7 @@
 ![image](https://github.com/ovgu-ubit/output/assets/106057750/33ba8f55-efe4-4b8a-a9f0-7dd170816c83)
 
 * die derzeit aktiven Filter werden oben rechts angezeigt [1] und können dort wieder zurückgesetzt werden [2]
+  * bei Negativfiltern (alle außer dieser) wird ein Ausrufezeichen (!) vor dem Namen angezeigt
 
 ![image](https://github.com/ovgu-ubit/output/assets/106057750/6a7a3194-25d9-41f7-b28b-c1428d15d4bb)
 
