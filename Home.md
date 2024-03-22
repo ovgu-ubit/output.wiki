@@ -6,7 +6,7 @@
 * Seiten- und Tabellenlayout
 * Publikationen anzeigen/bearbeiten
 * Andere Entitäten anzeigen/bearbeiten
-* Berichte
+* [[Berichte|Berichte]]
 * Verwaltung von Batch-Jobs
 * [[Importe|Importe]]
 * Anreicherungen
