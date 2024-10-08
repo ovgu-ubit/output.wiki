@@ -17,7 +17,7 @@
 * zeigt Anteil der jeweiligen Entitäten an der Anzahl bzw. den (Euro-)Kosten der Publikationen [1]
 * oben links kann zwischen Anzahl- und Kostenstatistiken gewechselt werden [2]
 * bei Klick auf ein Tortenstück wird ein Filter angewendet, so dass Jahresstatistiken nur für diese Entität angezeigt werden [3]
-* bei Klick auf einen Legendeneintrag wird ein Filter angewendet, so dass Jahresstatistiken für alle Entitäten außer dieser angezeigt werden [3]
+* bei Klick auf einen Legendeneintrag wird ein Filter angewendet, so dass Jahresstatistiken für alle Entitäten außer dieser angezeigt werden [4]
 
 ![image](https://github.com/ovgu-ubit/output/assets/106057750/33ba8f55-efe4-4b8a-a9f0-7dd170816c83)
 
