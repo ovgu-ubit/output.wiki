@@ -54,10 +54,20 @@ Jede Fehlermeldung erklärt daher in Klartext,
    * Auf Dateibasis (CSV, XLSX, XML, JSON)
    * Auf API-Basis (XML, JSON)
 * Publikationen werden automatisch angelegt, sofern sie noch nicht existieren (Test auf Basis von Identifikatoren und Titel)
-* Informationen aus Datenquellen werden über konfigurierbare Aliase normalisiert (z.B. Publikationstyp "Journalartikel" mit Aliasen "article" und "artikel") und den Stammentitäten zugeordnet
+* Relevante Informationen werden auf Stammentitäten abgebildet wie Personen, Institute, Verträge, Verlag, Kostenstellen oder Kostenarten
+* Informationen aus Datenquellen werden über konfigurierbare Aliase normalisiert (z.B. Publikationstyp "Journalartikel" mit Aliasen "article" und "artikel")
 
+#### Manuelle Prüfung und Anreicherung
+* Die importierten Publikationen werden durch Sachbearbeitende geprüft und angereichert
+* Dabei unterstützen automatische Anreicherungsfunktionen z.B. über Unpaywall zum OA-Status
+* Dubletten können durch Zusammenführungen aufgelöst werden
+* Plausibilitätschecks überprüfen die semantische Integrität
 
-
+#### Analyse und Berichte
+* Daten können über verschiedene Filtersichten tabellarisch und grafisch aufbereitet werden
+* Diagramme können für Publikationsanzahl oder Kosten erstellt werden
+* Daten können in verschiedenen Formaten exportiert werden, in Dateien oder über einen API-Endpoint
+* Für jeden Datensatz können die geänderten Informationen nachvollzogen werden
 
 # Workflow
 * Hauptquelle für neue Publikationen sind die Import-Funktionen
