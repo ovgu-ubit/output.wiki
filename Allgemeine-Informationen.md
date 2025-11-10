@@ -86,10 +86,10 @@ Output ist in drei Layer unterteilt: Frontend als Web-Anwendung, Backend als una
 * Endpoints und Zugriffsmodell wird über Controller abgebildet
 * in Module unterteilt aus jeweils mindestens einer Entität, einem Service und einem Controller
 
-### Postgres Datenbank
+### PostgreSQL Datenbank
 * Enthält alle relevanten Informationen
 * Kommunikation wird automatisch durch das Backend verwaltet
-* Wird über Migrationen auf neuen Versionen geupdatet ohne dass Daten verloren gehen
+* Wird über Migrationen auf neuen Versionen aktualisiert ohne dass Daten verloren gehen
 
 # Systementwurf
 
@@ -158,7 +158,7 @@ Dies sind i.d.R. natürliche Personen, die im Namen der Einrichtung sich an Publ
 Eine Untereinheit der Einrichtung, die hierarchisch in Beziehung gesetzt werden können. So können verschiedene Organisationsebenen, z.B. Fakultät - Institut - Lehrstuhl, abgebildet werden. 
 
 ## Beteiligung
-Eine Beteiligung ist die Kombination aus einer Publikation, einer Person, einem Institut sowie einer Rolle (z.B. Autor, Gutachter). Eine Publikation kann mehrere Beteiligungen (auch ein und derselben Person) enthalten. Eine Beteilung kann "corresponding" sein
+Eine Beteiligung ist die Kombination aus einer Publikation, einer Person, einem Institut sowie einer Rolle (z.B. Autor, Gutachter). Eine Publikation kann mehrere Beteiligungen (auch ein und derselben Person) enthalten. Eine Beteiligung kann "corresponding" sein
 
 ## "Corresponding"
 Im Sinne von Output bedeutet eine Corresponding-Beteiligung, dass die Publikation maßgeblich von der Einrichtung erarbeitet wurde und diese dafür finanzielle Verantwortung übernimmt. Dies deckt sich mit der entsprechenden Definition im Kontext der DEAL-Verträge.
@@ -188,19 +188,20 @@ Folgende Themen sind noch nicht abschließend geklärt und werden in der Zukunft
 ## Nachvollziehbarkeit
 * die Nachvollziehbarkeit von Änderungen ist derzeit eher gering
 * bei Workflows werden Textdokumente erzeugt, die nicht wirklich nutzbar sind
-* diese Informationen sollten auf DB-Ebene gespeichert werden
+* diese Informationen sollten auf DB-Ebene in Entitäten persistent und nachvollziehbar gespeichert werden
 
 ## Modellierung von Verträgen und Vertragsmodellen
 * Hohe Dynamik und Heterogenität bei Verlagsangeboten
 * Publikations- und Subskriptionskomponenten u.U. nicht sauber getrennt
 * Vergleichbarkeit stark eingeschränkt
 * Datenmodell muss gleichzeitig einheitlich und flexibel sein
+* Einem Vertrag sollen mehrere Vertragsmodelle zugeordnet werden können z.B. Hybrid-Flatrate, Gold-Rabatt
 * Vertragsmodelle bisher noch nicht abgebildet, Berechnung erfolgt manuell
 
 ## Integration in lokale Systeme
 * Viele Informationen werden schon an anderen Stellen gepflegt, z.B. Bibliografien, Bibliothekssystem, Finanzsystem, Forschungsinformationssystem, Personenverzeichnis
-* verschiedene Systeme in Einrichtungen im Einsatz
+* verschiedene Systeme sind in den Einrichtungen im Einsatz
 * Integration dieser Daten wünschenswert
 * Auch Export der Daten in diese Systeme ermöglichen
-* Data Contracts als Systembausteine
+* Data Contracts als Systembausteine mit Datenformat, Abbildungen und ggf. Geschäftslogik
 
