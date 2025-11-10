@@ -5,7 +5,7 @@ Aus Entwicklersicht ist Output so entworfen, dass es langfristig wartbar und ver
 
 Output ist eine Weiterentwicklung von Output.UP, entwickelt von der UB Potsdam.
 
-# Design-Prinzipien
+# System-Prinzipien
 ## Erweiterbarkeit vor Speziallogik
 
 Neue Anforderungen entstehen regelmäßig durch Deals, Verlage, Förderregularien und lokale Prozesse.
@@ -46,6 +46,9 @@ Jede Fehlermeldung erklärt daher in Klartext,
    * Finanzdaten aus HIS/ERP
    * CRIS/FIS
    * Verlagsdashboards
+* Manuelle Eingaben
+   * Sachbearbeitende
+   * Meldende Personen
 
 ### Import und Normalisierung
 * Publikationsübersichten können importiert werden
@@ -82,21 +85,60 @@ Output ist in drei Layer unterteilt: Frontend als Web-Anwendung, Backend als una
 * Geschäftslogik wird über Services abgebildet
 * Endpoints und Zugriffsmodell wird über Controller abgebildet
 * in Module unterteilt aus jeweils mindestens einer Entität, einem Service und einem Controller
-* Extension Points zur Ableitung und Einbindung von eigenen Implementierungen
-  * `AbstractImport` - definiert Importe
-  * `AbstractExport` - definiert Exporte
-  * `AbstractPlausibilityCheck` - definiert Plausibilitätsprüfungen
-  * `InitService` - definiert die Dateninitialisierung
-  * `AuthorizationService` - definiert wie Rollen zu Nutzern zugeordnet werden
 
 ### Postgres Datenbank
 * Enthält alle relevanten Informationen
 * Kommunikation wird automatisch durch das Backend verwaltet
 * Wird über Migrationen auf neuen Versionen geupdatet ohne dass Daten verloren gehen
 
-# Workflow
-* Hauptquelle für neue Publikationen sind die Import-Funktionen
-* Import- und Anreicherungsfunktionen können genutzt werden, um weitere Informationen zu den Publikationen zu erhalten
-* Publikationen/Informationen können von Sachbearbeitenden geprüft und ggf. ergänzt werden
-* Entscheidungsträger können das Publikationsaufkommen und die assoziierten Kosten analysieren
-* Informationen zu Publikationen können an weitere Datenkonsumenten weitergegeben werden
+# Systementwurf
+
+## Grenzen des Systems
+
+### Einheitliches Datenmodell
+* Beliebige Datenformate können importiert werden
+* Import-Definitionen bilden diese Formate auf das Output-Datenmodell ab
+* Nach der Abbildung ist die Datenquelle unerheblich für die Weiterverarbeitung
+
+### Vertragslogik
+* Verträge können mit allen Bedingungen eingegeben werden
+* Vertragsmodelle definieren, wie diese Bedingungen auf die Publikationen und deren Rechnungen anzuwenden sind (Regelsatz)
+
+### Reporting
+* Reports können zwar auf Entitätsebene gefiltert werden, aber bilden immer die Wahrheit im System ab
+* Reports verändern keine Daten
+* Spezielle Abbildungen für Reports (z.B. Zusammenfassung von OA-Kategorien) müssen im Nachgang erfolgen
+
+## Erweiterungspunkte
+Zur Ableitung und Einbindung von eigenen Implementierungen für
+* Spezielle Importe und Anreicherungen
+* Spezielle Exporte
+* Spezielle Plausibilitätsprüfungen
+* Spezielle Vertragsmodelle
+* Spezielle Diagramme
+
+Aber auch für systemseitige Dienste wie
+* Initialisierung der Datenbank mit Stammdaten
+* Authentifizierung und Autorisierung
+
+## Protokollkonzept
+* Workflows wie Importe erzeugen nachvollziehbare Protokolle
+   * Fehler werden angezeigt mit Ursache
+   * Bei Matching-Konflikten werden nötige Informationen angezeigt, um diese später auflösen zu können
+* Anwendung von Vertragsmodellen ist nachvollziehbar
+* Veränderungen an Entitäten werden protokolliert
+
+## Konfigurationsfluss
+* Durch Anpassung der Konfiguration ist Output für verschiedene Einrichtungen nutzbar
+* Environment-Dateien für Back- und Frontend enthalten
+   * Web- und Systempfade
+   * Autorisierungseinstellungen
+   * Secrets
+* Datenbankkonfiguration ist zur Laufzeit veränderbar und enthält
+   * Konfiguration der Einrichtungsbezeichnungen
+   * Verfügbare Workflows und Felder
+
+## Wartbarkeit
+* Healthcheck-Endpoint ermöglicht Admin-Sicht auf Systemparameter
+* Server-Logs enthalten Details zu Problemen und Nutzung 
+* Testdefinitionen sichern die Qualität des Quellcodes
