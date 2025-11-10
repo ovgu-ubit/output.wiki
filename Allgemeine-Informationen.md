@@ -68,16 +68,31 @@ Jede Fehlermeldung erklärt daher in Klartext,
 * Für jeden Datensatz können die geänderten Informationen nachvollzogen werden
 
 ## Technische Ebene
+Output ist in drei Layer unterteilt: Frontend als Web-Anwendung, Backend als unabhängige Serveranwendung und Datenbank zur Persistierung.
 
 ### Angular Frontend
 * Publikationsmodul - Publikationstabelle und -formular
 * Stammdatenmodul - Stammdatentabellen und -formulare
 * Verwaltungsmodul - Importe, Anreicherungen, Exporte, Plausibilitätsprüfungen und Konfiguration
 * Statistikmodul - Diagramme und Filter
+* Kommunikation mit Backend über HTTP im JSON-Format oder mit Dateiübertragung (für Dateiimporte)
 
 ### Nest.JS Backend
+* definiert das Datenschema über TypeORM in Entitäten
+* Geschäftslogik wird über Services abgebildet
+* Endpoints und Zugriffsmodell wird über Controller abgebildet
+* in Module unterteilt aus jeweils mindestens einer Entität, einem Service und einem Controller
+* Extension Points zur Ableitung und Einbindung von eigenen Implementierungen
+  * `AbstractImport` - definiert Importe
+  * `AbstractExport` - definiert Exporte
+  * `AbstractPlausibilityCheck` - definiert Plausibilitätsprüfungen
+  * `InitService` - definiert die Dateninitialisierung
+  * `AuthorizationService` - definiert wie Rollen zu Nutzern zugeordnet werden
 
 ### Postgres Datenbank
+* Enthält alle relevanten Informationen
+* Kommunikation wird automatisch durch das Backend verwaltet
+* Wird über Migrationen auf neuen Versionen geupdatet ohne dass Daten verloren gehen
 
 # Workflow
 * Hauptquelle für neue Publikationen sind die Import-Funktionen
