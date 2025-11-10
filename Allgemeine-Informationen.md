@@ -38,6 +38,8 @@ Jede Fehlermeldung erklärt daher in Klartext,
 
 ### Überblick
 
+#### Datenquellen
+* Öffentliche Quellen
 
 # Workflow
 * Hauptquelle für neue Publikationen sind die Import-Funktionen
