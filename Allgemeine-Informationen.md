@@ -142,3 +142,34 @@ Aber auch für systemseitige Dienste wie
 * Healthcheck-Endpoint ermöglicht Admin-Sicht auf Systemparameter
 * Server-Logs enthalten Details zu Problemen und Nutzung 
 * Testdefinitionen sichern die Qualität des Quellcodes
+
+# Kernbegriffe
+
+## Publikation
+Eine Publikation ist jede für die Einrichtung interessante Veröffentlichung, z.B. Artikel, Bücher, Kapitel, Blogs. Sie stellt die zentrale Entität in Output dar, in der bibliografische, personelle, finanzielle und Open-Access-bezogene Informationen zusammenkommen. Der konkrete Inhalt einer Publikation ist dabei nicht relevant, sondern die Meta-Informationen.
+
+## Sperrung
+Eine Publikation und ihre Informationsbereiche können gesperrt werden. Dann ist eine Änderung der Daten durch Nutzer oder Workflows nicht mehr möglich. Damit stellen gesperrte Datensätze die finale Form der Bearbeitung dar und können weiterverarbeitet werden.
+
+## Person
+Dies sind i.d.R. natürliche Personen, die im Namen der Einrichtung sich an Publikationen beteiligen können. Neben Vor- und Nachnamen können auch Identifikatoren wie ORCID oder GND-ID gepflegt werden. Einer Person können mehrere Institute zugeordnet werden.
+
+## Institut
+Eine Untereinheit der Einrichtung, die hierarchisch in Beziehung gesetzt werden können. So können verschiedene Organisationsebenen, z.B. Fakultät - Institut - Lehrstuhl, abgebildet werden. 
+
+## Beteiligung
+Eine Beteiligung ist die Kombination aus einer Publikation, einer Person, einem Institut sowie einer Rolle (z.B. Autor, Gutachter). Eine Publikation kann mehrere Beteiligungen (auch ein und derselben Person) enthalten.
+
+## Vertrag
+Publikationen können Verträgen zugeordnet werden. Dies sind Vereinbarungen mit einem Verlag, in denen die Abwicklung der Publikationskosten geregelt sind. Sie können verschiedene Vertragsmodelle enthalten. 
+
+## Vertragsmodell
+Dies sind standardisierte Vertragsbausteine, welche die (Weiter-)Berechnung von Kosten regeln. Beispielsweise wird ein Pauschalbetrag gezahlt, der auf alle zugeordneten Publikationen aufgeteilt werden soll.
+
+## Kostenposition
+Publikationen und Verträgen können Rechnungen zugeordnet werden. Diese Rechnungen bestehen ihrerseits aus Kostenpositionen, welche aus Netto- und Bruttobeträgen sowie einer Kostenart (z.B. APC) bestehen. Kostenstellen ermöglichen des Weiteren die Abbildung von Finanzflüssen.
+
+## Alias
+Vielen Entitäten können mehrere Aliase zugeordnet werden, ein Alias stellt dabei eine Zeichenkette dar. Beim Import von Publikationsdaten liegen die Meta-Informationen i.d.R. als Text vor. Um diese Texte korrekt auf die existierenden Entitäten abzubilden, werden die Aliase jeder Entität geprüft. Wenn eine Importquelle die definierte Alias-Zeichenkette komplett enthält, wird diese der jeweiligen Entität zugeordnet. Dies ermöglicht z.B. auch die Abbildung von Velagsfusionen.
+
+
