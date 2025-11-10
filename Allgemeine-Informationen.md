@@ -40,6 +40,24 @@ Jede Fehlermeldung erklärt daher in Klartext,
 
 #### Datenquellen
 * Öffentliche Quellen
+   * Indizierungsdienste wie Crossref, Scopus
+   * Kostenverzeichnisse wie OpenAPC und OpenCost
+   * Repositorien und Bibliografien
+* Lokale Quellen
+   * Vertragsdaten aus LBS/FOLIO
+   * Finanzdaten aus HIS/ERP
+   * CRIS/FIS
+   * Verlagsdashboards
+
+#### Import und Normalisierung
+* Publikationsübersichten können importiert werden
+   * Auf Dateibasis (CSV, XLSX, XML, JSON)
+   * Auf API-Basis (XML, JSON)
+* Publikationen werden automatisch angelegt, sofern sie noch nicht existieren (Test auf Basis von Identifikatoren und Titel)
+* Informationen aus Datenquellen werden über konfigurierbare Aliase normalisiert (z.B. Publikationstyp "Journalartikel" mit Aliasen "article" und "artikel") und den Stammentitäten zugeordnet
+
+
+
 
 # Workflow
 * Hauptquelle für neue Publikationen sind die Import-Funktionen
