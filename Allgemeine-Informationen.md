@@ -36,9 +36,7 @@ Jede Fehlermeldung erklärt daher in Klartext,
 
 ## Fachliche Ebene
 
-### Überblick
-
-#### Datenquellen
+### Datenquellen
 * Öffentliche Quellen
    * Indizierungsdienste wie Crossref, Scopus
    * Kostenverzeichnisse wie OpenAPC und OpenCost
@@ -49,7 +47,7 @@ Jede Fehlermeldung erklärt daher in Klartext,
    * CRIS/FIS
    * Verlagsdashboards
 
-#### Import und Normalisierung
+### Import und Normalisierung
 * Publikationsübersichten können importiert werden
    * Auf Dateibasis (CSV, XLSX, XML, JSON)
    * Auf API-Basis (XML, JSON)
@@ -57,17 +55,29 @@ Jede Fehlermeldung erklärt daher in Klartext,
 * Relevante Informationen werden auf Stammentitäten abgebildet wie Personen, Institute, Verträge, Verlag, Kostenstellen oder Kostenarten
 * Informationen aus Datenquellen werden über konfigurierbare Aliase normalisiert (z.B. Publikationstyp "Journalartikel" mit Aliasen "article" und "artikel")
 
-#### Manuelle Prüfung und Anreicherung
+### Manuelle Prüfung und Anreicherung
 * Die importierten Publikationen werden durch Sachbearbeitende geprüft und angereichert
 * Dabei unterstützen automatische Anreicherungsfunktionen z.B. über Unpaywall zum OA-Status
 * Dubletten können durch Zusammenführungen aufgelöst werden
 * Plausibilitätschecks überprüfen die semantische Integrität
 
-#### Analyse und Berichte
+### Analyse und Berichte
 * Daten können über verschiedene Filtersichten tabellarisch und grafisch aufbereitet werden
 * Diagramme können für Publikationsanzahl oder Kosten erstellt werden
 * Daten können in verschiedenen Formaten exportiert werden, in Dateien oder über einen API-Endpoint
 * Für jeden Datensatz können die geänderten Informationen nachvollzogen werden
+
+## Technische Ebene
+
+### Angular Frontend
+* Publikationsmodul - Publikationstabelle und -formular
+* Stammdatenmodul - Stammdatentabellen und -formulare
+* Verwaltungsmodul - Importe, Anreicherungen, Exporte, Plausibilitätsprüfungen und Konfiguration
+* Statistikmodul - Diagramme und Filter
+
+### Nest.JS Backend
+
+### Postgres Datenbank
 
 # Workflow
 * Hauptquelle für neue Publikationen sind die Import-Funktionen
