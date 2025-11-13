@@ -8,7 +8,7 @@ Output ist eine Weiterentwicklung von Output.UP, entwickelt von der UB Potsdam.
 # System-Prinzipien
 ## Erweiterbarkeit vor Speziallogik
 
-Neue Anforderungen entstehen regelmäßig durch Deals, Verlage, Förderregularien und lokale Prozesse.
+Neue Anforderungen entstehen regelmäßig durch Verträge, Verlage, Förderregularien und lokale Prozesse.
 Daher werden Regeln und Datenmodelle abstrahiert, statt Sonderfälle fest einzucodieren.
 Jeder „Sonderfall“ ist ein Hinweis auf eine fehlende generelle Struktur, nicht auf ein Individuum.
 
@@ -18,7 +18,7 @@ Jeder „Sonderfall“ ist ein Hinweis auf eine fehlende generelle Struktur, nic
 ## Konfiguration statt Forking
 
 Neue Einrichtungen, Kostenmodelle oder Datenquellen führen nicht zu Codekopien oder Varianten.
-Stattdessen werden Unterschiede über Parameter, Mappings und Konfigurationsschichten abgebildet.
+Stattdessen werden Unterschiede über Parameter, Abbildungen und Konfigurationsschichten abgebildet.
 
 → Ziel: „Ein System, viele Nutzungen“, statt „viele Varianten desselben Systems“.
 
@@ -120,6 +120,20 @@ Zur Ableitung und Einbindung von eigenen Implementierungen für
 Aber auch für systemseitige Dienste wie
 * Initialisierung der Datenbank mit Stammdaten
 * Authentifizierung und Autorisierung
+
+## Sicherheit
+Output verfolgt einen Secury-by-Backend-Ansatz. D.h. sensible Daten werden nur über das Backend bereitgestellt bei erfolgreicher Authentifizierung und Autorisierung. Im Frontend werden Berechtigungen nur zur Steuerung der Bedienoberfläche genutzt. Das Sicherheitskonzept ist deklarativ und daher mit verschiedenen Technologien nutzbar.
+
+Fünf Rollen werden in Output unterschieden:
+| Rolle                      | Beschreibung                                                                                           |
+| ------------------------- | ----------------------------------------------------------------------------------------------------- |
+| **Öffentlicher Zugriff** | Kann alle Übersichtstabellen einsehen                                       |
+| **Authentifizierter Nutzer** | Kann zusätzlich Statistiken einsehen und Einzeldaten, aber ohne Kosteninformationen                          |
+| **Reader**             | Kann zusätzlich Kostendaten einsehen und Exporte starten                                  |
+| **Publication Writer** | Kann zusätzlich Publikationsdaten verändern, aber keine Stammdaten                                             |
+| **Writer**             | Kann zusätzlich Stammdaten bearbeiten und Plausibilitätsprüfungen starten                          |
+| **Admin**              | Vollzugriff, kann zusätzlich Importe und Anreicherungen starten sowie die Konfiguration bearbeiten |
+
 
 ## Protokollkonzept
 * Workflows wie Importe erzeugen nachvollziehbare Protokolle
