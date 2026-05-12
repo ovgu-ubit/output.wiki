@@ -83,12 +83,12 @@ Einige Abschnitte (Personen, Bibliografie, OA, Finanzen) verfügen über ein Sch
 - **Gesperrt**: Der Abschnitt ist vor automatischen Änderungen geschützt. Manuelle Änderungen sind weiterhin möglich, sofern der Nutzer die entsprechenden Rechte besitzt.
 
 ### 4.2 Soft-Delete und Wiederherstellung
-Gelöschte Publikationen werden nicht sofort physisch aus der Datenbank entfernt, sondern als "gelöscht" markiert. 
+Publikationen können aus der Datenbank endgültig gelöscht werden, z.B. bei Fehleingaben oder Dubletten. Um zu verhindern, dass eine falsch zugeordnete Publikation immer wieder importiert wird, kann diese auch soft gelöscht werden. Dann werden Datensätze mit diesem Titel oder DOI nicht mehr importiert.
 
 > [!IMPORTANT]
-> Gelöschte Datensätze werden standardmäßig in der Hauptübersicht ausgeblendet.
+> Soft-gelöschte Datensätze werden standardmäßig in der Hauptübersicht ausgeblendet.
 
-- Sie können über die Filterfunktion ("Gelöschte anzeigen") gefunden werden.
+- Sie können über die Filterfunktion ("Soft-gelöschte anzeigen") gefunden werden.
 - In den Meta-Informationen eines gelöschten Datensatzes befindet sich ein **Wiederherstellen-Button** (Recycling-Symbol), um die Publikation zu reaktivieren.
 
 ### 4.3 Validierung
