@@ -2,9 +2,9 @@
 
 Workflows in Output sind automatisierte Prozesse zur Verarbeitung von Publikationsdaten, Metadaten und Validierungsregeln. Das System unterscheidet drei Haupttypen von Workflows:
 
-1. **[[Imports|Import-Workflows]]**: Dienen dem Einlesen und Strukturieren von Publikationsdaten aus externen APIs oder Dateiuploads mittels flexibler JSONata-Transformationsregeln.
-2. **[[Exporte|Export-Workflows]]**: Ermöglichen den strukturierten Export von Daten (z. B. über JSONata-basierte Exporte).
-3. **[[Plausibilitätsprüfungen|Plausibilitätsprüfungen (Validation)]]**: Deklarative Regeln zur Überprüfung der semantischen Integrität von Publikationsdaten im System.
+1. **[[Import-Workflows|Imports]]**: Dienen dem Einlesen und Strukturieren von Publikationsdaten aus externen APIs oder Dateiuploads mittels flexibler JSONata-Transformationsregeln.
+2. **[[Export-Workflows|Exporte]]**: Ermöglichen den strukturierten Export von Daten (z. B. über JSONata-basierte Exporte).
+3. **[[Plausibilitätsprüfungen (Validation)|Plausibilitätsprüfungen]]**: Deklarative Regeln zur Überprüfung der semantischen Integrität von Publikationsdaten im System.
 
 ---
 
