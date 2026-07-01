@@ -143,7 +143,7 @@ Fünf Rollen werden in Output unterschieden:
 * Veränderungen an Entitäten werden protokolliert
 
 ## Konfigurationsfluss
-* Durch Anpassung der Konfiguration ist Output für verschiedene Einrichtungen nutzbar
+* Durch Anpassung der Konfiguration ist Output für verschiedene Einrichtungen nutzbar (siehe Details unter [[Konfiguration|Konfiguration]])
 * Environment-Dateien für Back- und Frontend enthalten
    * Web- und Systempfade
    * Autorisierungseinstellungen
