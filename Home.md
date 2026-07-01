@@ -12,5 +12,5 @@
 * [[Workflows|Workflow]]
 * [[Datenfelder für Legacy-Importe|Datenfelder-für-Legacy-Importe]]
 * Anreicherungen
-* Exporte
-* Plausibilitätschecks
+* [[Exporte|Exporte]]
+* [[Plausibilitätsprüfungen|Plausibilitätsprüfungen]]
