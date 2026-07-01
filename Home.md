@@ -9,7 +9,8 @@
 * Andere Entitäten anzeigen/bearbeiten
 * [[Berichte|Berichte]]
 * Verwaltung von Batch-Jobs
-* [[Importe|Importe]]
+* [[Workflows|Workflow]]
+* [[Datenfelder für Legacy-Importe|Datenfelder-für-Legacy-Importe]]
 * Anreicherungen
 * Exporte
 * Plausibilitätschecks
