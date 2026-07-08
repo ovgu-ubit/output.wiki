@@ -1,7 +1,7 @@
 # Übersichtsseite
 Die Übersichtsseite bietet eine visuelle Zusammenfassung des gesamten Publikationsdatenbestands über alle erfassten Jahre hinweg.
 
-## Visualisierungen
+## Visualisierungen [1]
 Es werden drei verschiedene eCharts-Diagramme untereinander dargestellt:
 1. **Anzahl Publikationen nach Jahr**: Ein Säulendiagramm, das das absolute Publikationsvolumen pro Erscheinungsjahr zeigt. Falls Hervorhebungen (Highlights) aktiv sind, werden diese als dunkle Teilsegmente innerhalb der Säulen dargestellt [1].
 2. **Anteil Publikationen nach Jahr und OA-Kategorie**: Ein gestapeltes Säulendiagramm (Prozent/Absolutwert), das die Verteilung der Open-Access-Kategorien (Green, Gold, Diamond, Bronze, Hybrid, Closed bzw. Unbekannt) über die Jahre veranschaulicht.
@@ -29,12 +29,12 @@ Filter schränken die Datenbasis ein. Es werden nur Publikationen berücksichtig
 
 ### Highlight [3]
 Hervorhebungen heben eine Teilmenge der gefilterten Daten farblich (dunkelgrau) in den Säulen der Publikationsanzahl hervor, ohne die Gesamtzahl zu reduzieren:
-* Die Einstellungsoptionen entsprechen exakt denen des Filters (corresponding?, locked?, Institut, Verlag, Vertrag, OA-Kategorie, Publikationstyp).
+* Die Einstellungsoptionen entsprechen exakt denen des Filters (corresponding?, locked?, Institut, Verlag, Vertrag, OA-Kategorie, Publikationstyp). [1]
 
 ![image](https://github.com/ovgu-ubit/output/assets/106057750/23bfa716-e86c-45d2-9a43-ec64fe937312)
 
-* **Aktualisieren**: Wendet die gewählten Filter-/Highlight-Optionen auf alle Diagramme an.
-* **Zurücksetzen**: Setzt alle Formularfelder des jeweiligen Panels zurück. (Ein anschließender Klick auf "Aktualisieren" lädt wieder die ungefilterten Daten).
+* **Aktualisieren**: Wendet die gewählten Filter-/Highlight-Optionen auf alle Diagramme an. [2]
+* **Zurücksetzen**: Setzt alle Formularfelder des jeweiligen Panels zurück. (Ein anschließender Klick auf "Aktualisieren" lädt wieder die ungefilterten Daten). [3]
 
 ---
 
