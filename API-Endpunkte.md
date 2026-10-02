@@ -9,7 +9,7 @@ Diese Seite dokumentiert alle REST-API-Endpunkte des Backends (`output-api`) der
 ### 1.1 Basis-URL und Swagger UI
 * **Basis-Präfix**: Alle Routen werden standardmäßig unter dem in der Konfiguration festgelegten Präfix betrieben (Standard: `/api`, steuerbar über Umgebungsvariable `APP_BASE_PATH`).
 * **Interaktive OpenAPI / Swagger-Dokumentation**:
-  Unter `http://<host>:<port>/swagger` steht die von NestJS automatisch generierte Swagger-UI zur Verfügung, über die Endpunkte auch interaktiv getestet werden können.
+  Unter `http(s)://<host>:<port>/swagger` steht die von NestJS automatisch generierte Swagger-UI zur Verfügung, über die Endpunkte auch interaktiv getestet werden können. Diese wird i.d.R. auch über das Frontend eingebunden, so dass die Swagger-UI auch unter `<frontend-url>/api/swagger` erreicht werden kann.
 
 ### 1.2 Authentifizierung & Autorisierung
 Die meisten Endpunkte sind durch den `AccessGuard` geschützt. Der Guard validiert JWT-Token, die entweder als HTTP-Cookie (`auth-token`) oder über den `Authorization: Bearer <token>`-Header übertragen werden.
