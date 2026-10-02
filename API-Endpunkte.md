@@ -35,29 +35,29 @@ Viele Stammdaten-Controller erben von der Basisklasse `AbstractCrudController<TE
 
 ## 2. Modulübersicht
 
-| Präfix | Controller | Domäne / Zweck |
-| :--- | :--- | :--- |
-| `/auth` | `DemoAuthController` | Authentifizierung, Login, Logout und Demo-Modus |
-| `/config` | `ConfigController` | Anwendungskonfiguration und Health-Check |
-| `/publications` | `PublicationController` | Publikationsverwaltung, Historie, Duplikate, Filter & Index |
-| `/authors` | `AuthorController` | Autorenstammdaten, Jahresindex und Autoren-Zusammenführung |
-| `/institute` | `InstituteController` | Institutsverwaltung, Hierarchien und Zusammenführung |
-| `/contract` | `ContractController` | Verlagsverträge, Vertragskomponenten und Index |
-| `/invoice` | `InvoiceController` | Rechnungen, Kostenarten (`cost_type`) und Kostenstellen (`cost_center`) |
-| `/funder` | `FunderController` | Förderorganisationen und Drittmittelgeber |
-| `/greater_entity` | `GreaterEntityController` | Übergeordnete Einheiten (Zeitschriften, Sammelbände, Reihen) |
-| `/publisher` | `PublisherController` | Verlage |
-| `/oa_cat` | `OACategoryController` | Open-Access-Kategorien (Gold, Green, Hybrid, etc.) |
-| `/pub_type` | `PublicationTypeController` | Publikationstypen (Artikel, Buch, Konferenzbeitrag, etc.) |
-| `/language` | `LanguageController` | Sprachen-Lookup |
-| `/status` | `StatusController` | Bearbeitungs- und Freigabestatus |
-| `/role` | `RoleController` | Autorenrollen (Erstautor, Co-Autor, Corresponding) |
-| `/statistics` | `StatisticController` | Statistische Auswertungen und Dashboard-Berechnungen |
-| `/workflow` | `WorkflowController` | JSONata-basierte Import-, Export- und Validierungs-Workflows |
-| `/import` | `ImportController` | Klassische Datei- (CSV/Excel) und API-Importe |
-| `/enrich` | `EnrichController` | Datenanreicherungsdienste (z. B. Unpaywall) |
-| `/export` | `ExportController` | Exportdienste (Master-Export, Excel) |
-| `/check` | `PlausibilityController` | Plausibilitätsprüfungen für Publikationsdaten |
+| Präfix | Controller | Domäne / Zweck | Entität(en) im [[Datenmodell|Datenmodell]] |
+| :--- | :--- | :--- | :--- |
+| `/auth` | `DemoAuthController` | Authentifizierung, Login, Logout und Demo-Modus | - |
+| `/config` | `ConfigController` | Anwendungskonfiguration und Health-Check | [[Datenmodell#config|Config]] |
+| `/publications` | `PublicationController` | Publikationsverwaltung, Historie, Duplikate, Filter & Index | [[Datenmodell#publication|Publication]], [[Datenmodell#authorpublication|AuthorPublication]], [[Datenmodell#publicationduplicate|PublicationDuplicate]], [[Datenmodell#publicationchange|PublicationChange]], [[Datenmodell#publicationidentifier|PublicationIdentifier]] |
+| `/authors` | `AuthorController` | Autorenstammdaten, Jahresindex und Autoren-Zusammenführung | [[Datenmodell#author|Author]], [[Datenmodell#aliasauthor|AliasAuthor]] |
+| `/institute` | `InstituteController` | Institutsverwaltung, Hierarchien und Zusammenführung | [[Datenmodell#institute|Institute]], [[Datenmodell#aliasinstitute|AliasInstitute]] |
+| `/contract` | `ContractController` | Verlagsverträge, Vertragskomponenten und Index | [[Datenmodell#contract|Contract]], [[Datenmodell#contractcomponent|ContractComponent]], [[Datenmodell#contractidentifier|ContractIdentifier]] |
+| `/invoice` | `InvoiceController` | Rechnungen, Kostenarten (`cost_type`) und Kostenstellen (`cost_center`) | [[Datenmodell#invoice|Invoice]], [[Datenmodell#costitem|CostItem]], [[Datenmodell#costtype|CostType]], [[Datenmodell#costcenter|CostCenter]] |
+| `/funder` | `FunderController` | Förderorganisationen und Drittmittelgeber | [[Datenmodell#funder|Funder]], [[Datenmodell#aliasfunder|AliasFunder]] |
+| `/greater_entity` | `GreaterEntityController` | Übergeordnete Einheiten (Zeitschriften, Sammelbände, Reihen) | [[Datenmodell#greaterentity|GreaterEntity]], [[Datenmodell#geidentifier|GEIdentifier]] |
+| `/publisher` | `PublisherController` | Verlage | [[Datenmodell#publisher|Publisher]], [[Datenmodell#publisherdoi|PublisherDOI]], [[Datenmodell#aliaspublisher|AliasPublisher]] |
+| `/oa_cat` | `OACategoryController` | Open-Access-Kategorien (Gold, Green, Hybrid, etc.) | [[Datenmodell#oa_category|OA_Category]] |
+| `/pub_type` | `PublicationTypeController` | Publikationstypen (Artikel, Buch, Konferenzbeitrag, etc.) | [[Datenmodell#publicationtype|PublicationType]], [[Datenmodell#aliaspubtype|AliasPubType]] |
+| `/language` | `LanguageController` | Sprachen-Lookup | [[Datenmodell#language|Language]] |
+| `/status` | `StatusController` | Bearbeitungs- und Freigabestatus | [[Datenmodell#status|Status]] |
+| `/role` | `RoleController` | Autorenrollen (Erstautor, Co-Autor, Corresponding) | [[Datenmodell#role|Role]] |
+| `/statistics` | `StatisticController` | Statistische Auswertungen und Dashboard-Berechnungen | - *(aggregiert aus [[Datenmodell#publication|Publication]])* |
+| `/workflow` | `WorkflowController` | JSONata-basierte Import-, Export- und Validierungs-Workflows | [[Datenmodell#importworkflow|ImportWorkflow]], [[Datenmodell#exportworkflow|ExportWorkflow]], [[Datenmodell#validationworkflow|ValidationWorkflow]], [[Datenmodell#workflowreport|WorkflowReport]] |
+| `/import` | `ImportController` | Klassische Datei- (CSV/Excel) und API-Importe | [[Datenmodell#importworkflow|ImportWorkflow]] |
+| `/enrich` | `EnrichController` | Datenanreicherungsdienste (z. B. Unpaywall) | - |
+| `/export` | `ExportController` | Exportdienste (Master-Export, Excel) | [[Datenmodell#exportworkflow|ExportWorkflow]] |
+| `/check` | `PlausibilityController` | Plausibilitätsprüfungen für Publikationsdaten | [[Datenmodell#validationworkflow|ValidationWorkflow]] |
 
 ---
 
@@ -78,6 +78,8 @@ Stellt Endpunkte für die Authentifizierung im Demo-Betrieb bzw. Token-Handling 
 ### 3.2 Konfiguration & Systemzustand (`/config`)
 Verwaltet dynamische Anwendungskonfigurationen und Systemstatusabfragen.
 
+> **Zugehörige Entität im Datenmodell**: [[Datenmodell#config|Config]]
+
 | Methode | Pfad | Berechtigung | Request-Body / Parameter | Beschreibung |
 | :--- | :--- | :--- | :--- | :--- |
 | `GET` | `/config` | Authentifiziert | Query: `key?: string` | Ruft für den Benutzer sichtbare Konfigurationsparameter ab. |
@@ -88,6 +90,8 @@ Verwaltet dynamische Anwendungskonfigurationen und Systemstatusabfragen.
 
 ### 3.3 Publikationen (`/publications`)
 Zentrale Schnittstelle zur Verwaltung von Publikationen, Indexen, Duplikaterkennung und Filterung.
+
+> **Zugehörige Entitäten im Datenmodell**: [[Datenmodell#publication|Publication]], [[Datenmodell#authorpublication|AuthorPublication]], [[Datenmodell#publicationduplicate|PublicationDuplicate]], [[Datenmodell#publicationchange|PublicationChange]], [[Datenmodell#publicationidentifier|PublicationIdentifier]], [[Datenmodell#publicationsupplement|PublicationSupplement]]
 
 | Methode | Pfad | Berechtigung | Request-Body / Parameter | Beschreibung |
 | :--- | :--- | :--- | :--- | :--- |
@@ -112,6 +116,8 @@ Zentrale Schnittstelle zur Verwaltung von Publikationen, Indexen, Duplikaterkenn
 ### 3.4 Autoren (`/authors`)
 Basiert auf `AbstractCrudController` mit zusätzlichen Endpunkten für Index und Konsolidierung.
 
+> **Zugehörige Entitäten im Datenmodell**: [[Datenmodell#author|Author]], [[Datenmodell#aliasauthor|AliasAuthorFirstName / AliasAuthorLastName]]
+
 | Methode | Pfad | Berechtigung | Request-Body / Parameter | Beschreibung |
 | :--- | :--- | :--- | :--- | :--- |
 | `GET` | `/authors` | Authentifiziert | Keine | Liste aller Autoren abrufen. |
@@ -128,6 +134,8 @@ Basiert auf `AbstractCrudController` mit zusätzlichen Endpunkten für Index und
 ### 3.5 Institute (`/institute`)
 Verwaltet Organisationsstrukturen, Unterinstitute und Institutszuordnungen.
 
+> **Zugehörige Entitäten im Datenmodell**: [[Datenmodell#institute|Institute]], [[Datenmodell#aliasinstitute|AliasInstitute]]
+
 | Methode | Pfad | Berechtigung | Request-Body / Parameter | Beschreibung |
 | :--- | :--- | :--- | :--- | :--- |
 | `GET` | `/institute` | Authentifiziert | Keine | Alle Institute abrufen. |
@@ -143,6 +151,8 @@ Verwaltet Organisationsstrukturen, Unterinstitute und Institutszuordnungen.
 
 ### 3.6 Verträge & Vertragskomponenten (`/contract`)
 Verwaltet Open-Access-Transformationsverträge und deren Abrechnungskomponenten.
+
+> **Zugehörige Entitäten im Datenmodell**: [[Datenmodell#contract|Contract]], [[Datenmodell#contractcomponent|ContractComponent]], [[Datenmodell#contractidentifier|ContractIdentifier]]
 
 | Methode | Pfad | Berechtigung | Request-Body / Parameter | Beschreibung |
 | :--- | :--- | :--- | :--- | :--- |
@@ -163,6 +173,8 @@ Verwaltet Open-Access-Transformationsverträge und deren Abrechnungskomponenten.
 
 ### 3.7 Rechnungen, Kostenarten & Kostenstellen (`/invoice`)
 Enthält Endpunkte für die Rechnungsverwaltung sowie die zugehörigen Kostenstrukturen.
+
+> **Zugehörige Entitäten im Datenmodell**: [[Datenmodell#invoice|Invoice]], [[Datenmodell#costitem|CostItem]], [[Datenmodell#costtype|CostType]], [[Datenmodell#costcenter|CostCenter]]
 
 #### Rechnungen
 | Methode | Pfad | Berechtigung | Request-Body / Parameter | Beschreibung |
@@ -199,33 +211,41 @@ Enthält Endpunkte für die Rechnungsverwaltung sowie die zugehörigen Kostenstr
 Alle folgenden Controller implementieren das Standard-CRUD-Set (`GET /`, `GET /one?id=`, `POST /`, `PUT /`, `DELETE /`). Zusätzliche Methoden sind nachfolgend aufgeführt:
 
 #### Förderer (`/funder`)
+> **Zugehörige Entität**: [[Datenmodell#funder|Funder]], [[Datenmodell#aliasfunder|AliasFunder]]
 * `GET /funder/index?reporting_year=<year>`: Index mit Publikationszahlen.
 * `POST /funder/combine`: Zusammenführen von Förderern (`{ id1: number, ids: number[], aliases?: string[] }`, Rolle `writer`/`admin`).
 
 #### Übergeordnete Einheiten / Zeitschriften (`/greater_entity`)
+> **Zugehörige Entität**: [[Datenmodell#greaterentity|GreaterEntity]], [[Datenmodell#geidentifier|GEIdentifier]]
 * `GET /greater_entity/index?reporting_year=<year>`: Index mit Publikationszahlen.
 * `POST /greater_entity/combine`: Zusammenführen von Einheiten (`{ id1: number, ids: number[] }`, Rolle `writer`/`admin`).
 
 #### Verlage (`/publisher`)
+> **Zugehörige Entität**: [[Datenmodell#publisher|Publisher]], [[Datenmodell#publisherdoi|PublisherDOI]], [[Datenmodell#aliaspublisher|AliasPublisher]]
 * `GET /publisher/index?reporting_year=<year>`: Index mit Publikationszahlen.
 * `POST /publisher/combine`: Zusammenführen von Verlagen (`{ id1: number, ids: number[], aliases?: string[] }`, Rolle `writer`/`admin`).
 
 #### Open-Access-Kategorien (`/oa_cat`)
+> **Zugehörige Entität**: [[Datenmodell#oa_category|OA_Category]]
 * `GET /oa_cat/index?reporting_year=<year>`: Index mit Publikationszahlen.
 * `POST /oa_cat/combine`: Zusammenführen von OA-Kategorien (`{ id1: number, ids: number[] }`, Rolle `writer`/`admin`).
 
 #### Publikationstypen (`/pub_type`)
+> **Zugehörige Entität**: [[Datenmodell#publicationtype|PublicationType]], [[Datenmodell#aliaspubtype|AliasPubType]]
 * `GET /pub_type/index?reporting_year=<year>`: Index mit Publikationszahlen.
 * `POST /pub_type/combine`: Zusammenführen von Publikationstypen (`{ id1: number, ids: number[], aliases?: string[] }`, Rolle `writer`/`admin`).
 
 #### Sprachen (`/language`)
+> **Zugehörige Entität**: [[Datenmodell#language|Language]]
 * `GET /language` und `GET /language/one?id=`: Öffentlich lesbar ohne Authentifizierung.
 * Standard-CRUD zum Erstellen, Bearbeiten und Löschen (Rolle `writer`/`admin`).
 
 #### Status (`/status`)
+> **Zugehörige Entität**: [[Datenmodell#status|Status]]
 * Standard-CRUD für Publikationsstatus (Rolle `writer`/`admin`).
 
 #### Autorenrollen (`/role`)
+> **Zugehörige Entität**: [[Datenmodell#role|Role]]
 * Standard-CRUD für Autorenschafts-Rollen (Rolle `writer`/`admin`).
 
 ---
@@ -241,6 +261,8 @@ Berechnet Kennzahlen und Daten für Diagramme und Auswertungen im Frontend.
 
 ### 3.10 Workflows (`/workflow`)
 Verwaltet dynamische JSONata-basierte Import-, Export- und Validierungs-Workflows inklusive Versionierung, Ausführung und Audit-Reports.
+
+> **Zugehörige Entitäten im Datenmodell**: [[Datenmodell#importworkflow|ImportWorkflow]], [[Datenmodell#exportworkflow|ExportWorkflow]], [[Datenmodell#validationworkflow|ValidationWorkflow]], [[Datenmodell#workflowreport|WorkflowReport]], [[Datenmodell#workflowreportitem|WorkflowReportItem]]
 
 #### Verwaltung von Workflow-Definitionen
 | Methode | Pfad | Berechtigung | Request-Body / Parameter | Beschreibung |
