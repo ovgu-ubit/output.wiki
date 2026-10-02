@@ -14,3 +14,4 @@
 * Anreicherungen
 * [[Exporte|Exporte]]
 * [[Plausibilitätsprüfungen|Plausibilitätsprüfungen]]
+* [[API-Endpunkte|API-Endpunkte]]
