@@ -111,6 +111,195 @@ Zentrale Schnittstelle zur Verwaltung von Publikationen, Indexen, Duplikaterkenn
 | `PUT` | `/publications/duplicates` | `publication_writer`, `writer`, `admin` | Body: `PublicationDuplicate` | Aktualisiert den Status eines Duplikateeintrags. |
 | `DELETE` | `/publications/duplicates` | `publication_writer`, `writer`, `admin` | Body: `{ duplicate: PublicationDuplicate, soft?: boolean }` | Löscht einen Duplikateeintrag. |
 
+#### Publikationen ohne UI filtern (`POST /publications/filter`)
+
+Der Filter wird nicht als Query-String, sondern als JSON-Body an den Endpoint übergeben. Die Antwort ist ein Array von schlanken, für die Tabellenansicht konfigurierten `PublicationIndex`-Einträgen. Welche Spalten diese Einträge enthalten, hängt von der Anwendungskonfiguration `pub_index_columns` ab.
+
+Der Endpoint benötigt eine Authentifizierung. Das JWT kann wie bei den anderen geschützten Endpunkten entweder im Header `Authorization: Bearer <token>` oder im Cookie `auth-token` gesendet werden.
+
+```json
+{
+  "filter": {
+    "expressions": [
+      {
+        "op": 0,
+        "key": "title",
+        "comp": 0,
+        "value": "Open Access"
+      }
+    ]
+  },
+  "paths": []
+}
+```
+
+Die Eigenschaften eines Ausdrucks haben folgende Bedeutung:
+
+| Eigenschaft | Bedeutung |
+| :--- | :--- |
+| `op` | Verknüpfung dieses Ausdrucks mit dem vorherigen Ausdruck (`JoinOperation`) |
+| `key` | Zu filterndes Feld; zulässige Schlüssel stehen weiter unten |
+| `comp` | Vergleichsoperator (`CompareOperation`) |
+| `value` | Vergleichswert; je nach Feld ein String, eine Zahl, ein Boolean oder bei `IN` ein Array |
+
+`filter` und `paths` können unabhängig voneinander verwendet werden. Für einen reinen Spezialfilter kann `filter.expressions` leer sein; ohne Spezialfilter wird `paths` als leeres Array übergeben oder weggelassen.
+
+##### Numerische Werte der Operatoren
+
+Da die Operatoren im gemeinsamen TypeScript-Interface als numerische Enums definiert sind, müssen beim direkten JSON-Aufruf Zahlen statt Bezeichnungen wie `"AND"` oder `"EQUALS"` gesendet werden.
+
+| `op` | Verknüpfung | Bedeutung |
+| :---: | :--- | :--- |
+| `0` | `AND` | Bedingung muss zusätzlich erfüllt sein |
+| `1` | `OR` | Alternative Bedingung |
+| `2` | `AND_NOT` | Bedingung wird negiert und mit `AND` verknüpft |
+
+| `comp` | Vergleich | Bedeutung |
+| :---: | :--- | :--- |
+| `0` | `INCLUDES` | Enthält den Wert; Groß-/Kleinschreibung wird ignoriert |
+| `1` | `EQUALS` | Ist exakt gleich |
+| `2` | `STARTS_WITH` | Beginnt mit dem Wert; Groß-/Kleinschreibung wird ignoriert |
+| `3` | `GREATER_THAN` | Ist größer bzw. später als der Wert |
+| `4` | `SMALLER_THAN` | Ist kleiner bzw. früher als der Wert |
+| `5` | `IN` | Ist exakt einer der Werte aus `value` |
+
+Beim ersten Ausdruck wird normalerweise `op: 0` verwendet. `op: 1` hat dort keine besondere Wirkung; `op: 2` negiert auch den ersten Ausdruck. Verschachtelte Gruppen oder Klammern werden nicht unterstützt. Beim Mischen von `OR` und `AND` gilt daher die SQL-Operatorrangfolge (`AND` vor `OR`).
+
+##### Zulässige Operatoren nach Feldtyp
+
+| Feldtyp | Zulässige `comp`-Werte | Format von `value` |
+| :--- | :--- | :--- |
+| String | `0`, `1`, `2`, `5` | String; für `IN` ein String-Array |
+| Zahl | `1`, `3`, `4`, `5` | Zahl; für `IN` ein Zahlen-Array |
+| ID | `1`, `5` | Ganzzahl; für `IN` ein Ganzzahlen-Array |
+| Datum | `1`, `3`, `4` | ISO-8601-Datum bzw. -Zeitstempel, z. B. `"2026-01-31T00:00:00.000Z"` |
+| Boolean | `1` | Vorzugsweise JSON-Boolean `true` oder `false` |
+| Jahr | `1`, `3`, `4`, `5` | Ganzzahliges Jahr; für `IN` ein Ganzzahlen-Array |
+
+Bei einem direkten API-Aufruf muss `IN` als JSON-Array übergeben werden. Die kommaseparierte Eingabe ist nur eine Komfortfunktion der UI, die den Text vor dem Aufruf in ein Array umwandelt.
+
+##### Zulässige Feldschlüssel
+
+| Feldtyp | `key`-Werte |
+| :--- | :--- |
+| String | `title`, `doi`, `other_ids`, `authors`, `inst_authors`, `institute`, `greater_entity`, `oa_category`, `link`, `dataSource`, `language`, `second_pub`, `add_info`, `pub_type`, `publisher`, `contract`, `funder`, `cost_center`, `cost_type`, `oa_status`, `best_oa_host`, `best_oa_license`, `abstract`, `volume`, `issue`, `first_page`, `last_page`, `publisher_location`, `edition`, `article_number`, `cost_approach_currency`, `grant_number` |
+| Zahl | `status`, `page_count`, `cost_approach` |
+| ID | `id`, `author_id`, `author_id_corr`, `institute_id`, `institute_id_corr`, `greater_entity_id`, `oa_category_id`, `pub_type_id`, `publisher_id`, `contract_id`, `funder_id`, `cost_center_id`, `cost_type_id` |
+| Datum | `pub_date`, `pub_date_accepted`, `pub_date_submitted`, `pub_date_print`, `locked_at`, `edit_date`, `import_date`, `delete_date` |
+| Boolean | `locked`, `locked_author`, `locked_biblio`, `locked_finance`, `locked_oa`, `is_oa`, `is_journal_oa`, `peer_reviewed`, `not_budget_relevant` |
+| Jahr | `invoice_year`, `contract_year` |
+
+`secound_pub` wird aus Kompatibilitätsgründen ebenfalls akzeptiert; für neue Aufrufe sollte der korrigierte Schlüssel `second_pub` verwendet werden. Felder, die in der UI über `optional_fields` ausgeblendet sind, können über die API trotzdem gefiltert werden.
+
+Die Schlüssel mit dem Suffix `_corr` berücksichtigen nur als „corresponding“ markierte institutionelle Autorenschaften. Bei `institute_id` und `institute_id_corr` werden außerdem Unterinstitute der angegebenen Institute einbezogen.
+
+##### Aufrufbeispiele
+
+Ein einzelner Textfilter mit Bearer-Token:
+
+```bash
+curl --request POST "https://<host>/api/publications/filter" \
+  --header "Authorization: Bearer <TOKEN>" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "filter": {
+      "expressions": [
+        { "op": 0, "key": "title", "comp": 0, "value": "Open Access" }
+      ]
+    },
+    "paths": []
+  }'
+```
+
+Dasselbe Beispiel mit PowerShell:
+
+```powershell
+$requestBody = @{
+  filter = @{
+    expressions = @(
+      @{ op = 0; key = "title"; comp = 0; value = "Open Access" }
+    )
+  }
+  paths = @()
+} | ConvertTo-Json -Depth 5
+
+Invoke-RestMethod `
+  -Method Post `
+  -Uri "https://<host>/api/publications/filter" `
+  -Headers @{ Authorization = "Bearer <TOKEN>" } `
+  -ContentType "application/json" `
+  -Body $requestBody
+```
+
+Falls ein Cookie statt des Bearer-Headers verwendet wird, kann `curl` den Token mit `--cookie "auth-token=<TOKEN>"` senden.
+
+Mehrere Werte mit `IN` sowie eine zusätzliche Bedingung:
+
+```json
+{
+  "filter": {
+    "expressions": [
+      {
+        "op": 0,
+        "key": "contract_year",
+        "comp": 5,
+        "value": [2025, 2026]
+      },
+      {
+        "op": 0,
+        "key": "locked",
+        "comp": 1,
+        "value": false
+      }
+    ]
+  },
+  "paths": []
+}
+```
+
+`publisher` beginnt mit „Springer“ **oder** die OA-Kategorie ist exakt „Gold“:
+
+```json
+{
+  "filter": {
+    "expressions": [
+      { "op": 0, "key": "publisher", "comp": 2, "value": "Springer" },
+      { "op": 1, "key": "oa_category", "comp": 1, "value": "Gold" }
+    ]
+  },
+  "paths": []
+}
+```
+
+##### Spezialfilter über `paths`
+
+Zusätzlich zu den Feldbedingungen gibt es serverseitige Spezialfilter. Die aktuell verfügbaren Werte und ihre Beschriftungen können ohne Authentifizierung abgefragt werden:
+
+```bash
+curl "https://<host>/api/publications/filter"
+```
+
+Beispielantwort:
+
+```json
+[
+  { "path": "missing-invoice", "label": "Fehlende Rechnungsinformationen bei corr. Publikationen" },
+  { "path": "missing-institute", "label": "Fehlende Institutsangaben" },
+  { "path": "missing-inst_auth", "label": "Kein*e Autor*in der Institution zugeordnet" }
+]
+```
+
+Die zurückgegebenen `path`-Werte können im POST-Body kombiniert werden. Sie werden nach den strukturierten Ausdrücken der Reihe nach angewendet und schränken das Ergebnis jeweils weiter ein:
+
+```json
+{
+  "filter": { "expressions": [] },
+  "paths": ["missing-institute", "missing-invoice"]
+}
+```
+
+Ein unbekannter Feldschlüssel oder ein für den Feldtyp nicht erlaubter Vergleich führt zu `400 Bad Request`; ein unbekannter Eintrag in `paths` zu `404 Not Found`. Für eine reine Auswahl nach Berichtsjahr ist `GET /publications/publicationIndex?yop=<jahr>` einfacher und bildet zusätzlich die Fallback-Logik über alternative Publikationsdaten ab.
+
 ---
 
 ### 3.4 Autoren (`/authors`)
